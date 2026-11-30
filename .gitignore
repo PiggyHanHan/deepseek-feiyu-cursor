@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.workbuddy/
+
+# 本机生成的临时文件
+tmp/
+*.log
+Thumbs.db
+desktop.ini

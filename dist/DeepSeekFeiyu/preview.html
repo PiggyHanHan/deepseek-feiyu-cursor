@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek 大肥鱼 · 鼠标光标</title>
+<style>
+  :root{
+    --bg:#141518; --card:#1c1e22; --card2:#24262b; --line:#2e3137;
+    --fg:#e8eaed; --dim:#9aa0a8; --blue:#5786FE;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:40px 20px 80px; background:var(--bg); color:var(--fg);
+    font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  h1{font-size:26px;font-weight:650;margin:0 0 6px;letter-spacing:-.3px}
+  .sub{color:var(--dim);font-size:14px;margin-bottom:32px;line-height:1.65}
+  h2{font-size:15px;font-weight:600;margin:0 0 14px;color:var(--fg)}
+  h2 span{color:var(--dim);font-weight:400;font-size:13px;margin-left:8px}
+  section{margin-bottom:36px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+
+  .try-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .try{
+    height:190px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:13px;flex-direction:column;gap:6px;user-select:none;transition:.2s;
+    cursor:url("feiyu.cur") 16 16, auto;
+  }
+  .try:hover{transform:translateY(-1px)}
+  .try.dark{background:#0f1012;color:#767c86;border:1px solid #2a2c31}
+  .try.light{background:#f2f3f5;color:#98a0aa;border:1px solid #e2e4e8}
+  .try b{font-size:13px;font-weight:600}
+
+  .sizes{display:flex;align-items:flex-end;gap:34px;flex-wrap:wrap}
+  .sz{text-align:center}
+  .sz .box{display:flex;align-items:center;justify-content:center;height:110px}
+  .sz img{display:block}
+  .sz .cap{margin-top:10px;font-size:12px;color:var(--dim)}
+  .sz .cap b{color:var(--fg);font-weight:600}
+
+  .anim-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .anim-row img{width:128px;height:128px;border-radius:10px;background:#111214;padding:14px}
+  .anim-row p{margin:0;color:var(--dim);font-size:13px;line-height:1.75;flex:1;min-width:240px}
+  kbd{background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px;font-family:Consolas,monospace;color:#cdd3da}
+
+  .note{background:rgba(87,134,254,.08);border:1px solid rgba(87,134,254,.25);border-radius:10px;padding:14px 16px;font-size:13px;color:#c8d4f0;line-height:1.75}
+  .note b{color:#fff}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:#7b818a;line-height:1.9}
+  footer a{color:#8fa9e8;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DeepSeek 大肥鱼 · 鼠标光标</h1>
+  <div class="sub">
+    Q 版蓝发小女仆，围裙上绣着那条蓝鲸。<br>
+    把鼠标移到下面的色块里，用的就是真实的 <code>.cur</code> 文件。
+  </div>
+
+  <section>
+    <h2>试一下 <span>真实光标文件，不是截图</span></h2>
+    <div class="try-grid">
+      <div class="try dark"><b>深色背景</b><span>鼠标移到这里</span></div>
+      <div class="try light"><b>浅色背景</b><span>鼠标移到这里</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>尺寸 <span>Windows 按显示缩放自动挑一档</span></h2>
+    <div class="card">
+      <div class="sizes">
+        <div class="sz"><div class="box"><img src="feiyu_32.png" width="32" height="32" alt="32"></div><div class="cap"><b>32px</b><br>100% 缩放</div></div>
+        <div class="sz"><div class="box"><img src="feiyu_48.png" width="48" height="48" alt="48"></div><div class="cap"><b>48px</b><br>150%</div></div>
+        <div class="sz"><div class="box"><img src="feiyu_64.png" width="64" height="64" alt="64"></div><div class="cap"><b>64px</b><br>200%</div></div>
+        <div class="sz"><div class="box"><img src="feiyu_96.png" width="96" height="96" alt="96"></div><div class="cap"><b>96px</b><br>300%</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>动画版 <span>呼吸 + 轻微上浮，8 帧循环</span></h2>
+    <div class="card">
+      <div class="anim-row">
+        <img src="anim-preview.gif" alt="动画预览">
+        <p>
+          <kbd>feiyu-anim.ani</kbd>，默认不装。<br>
+          静态版更稳；动画版有呼吸感，但盯着光标干活时容易分神。<br>
+          浏览器不认识 .ani，这里用 GIF 还原帧序列。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>装上 / 还原 <span>两个 ps1，pwsh 7 优先</span></h2>
+    <div class="card">
+      <div class="note">
+        <kbd>pwsh -File .\install.ps1</kbd> &nbsp;← 装上·静态<br>
+        <kbd>pwsh -File .\install.ps1 -Anim</kbd> &nbsp;← 装上·动画<br>
+        <kbd>pwsh -File .\uninstall.ps1</kbd> &nbsp;← 还原<br><br>
+        没装 pwsh 也能跑：<kbd>powershell -ExecutionPolicy Bypass -File .\install.ps1</kbd><br>
+        或者右键 <code>.ps1</code> →「使用 PowerShell 运行」。<br><br>
+        只改 <b>HKCU\Control Panel\Cursors</b> 里的“正常选择”指针，文本、链接、忙碌等光标保持系统默认；安装前会把原值备份到 <code>backup-arrow.txt</code>。
+      </div>
+      <div class="note" style="margin-top:12px;background:rgba(255,190,80,.07);border-color:rgba(255,190,80,.25);color:#e8d5b0">
+        装完没变化：<b>设置 → 辅助功能 → 鼠标指针</b>，大小拉回 <b>1</b>，样式选默认的白/黑。Windows 11 的彩色指针方案优先级更高，会盖掉自定义光标。
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    素材：<a href="https://github.com/Bai-Cute/big-blue-fish-desktop-pet" target="_blank">Bai-Cute/big-blue-fish-desktop-pet</a>（Apache-2.0）·<br>
+    角色动画源自 <a href="https://github.com/PC2005-cloud/dsh-pet" target="_blank">PC2005-cloud/dsh-pet</a>（MIT）·<br>
+    角色形象为社区二创「鲸鱼娘 / 大肥鱼」，非 DeepSeek 官方素材，仅供个人桌面自用。
+  </footer>
+</div>
+</body>
+</html>
